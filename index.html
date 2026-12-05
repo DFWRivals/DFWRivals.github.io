@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFW Rivals | Adult Baseball</title>
+<meta name="description" content="The DFW Rivals adult baseball team: schedule, roster, and how to join.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #6b1d2c;
+    --maroon-deep: #4a1320;
+    --sand: #dccaa4;
+    --sand-light: #f1e8d3;
+    --black: #000;
+    --display: "Alfa Slab One", Rockwell, "Rockwell Extra Bold", Georgia, serif;
+    --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--black);
+    background: var(--sand-light);
+  }
+  a { color: var(--maroon); }
+  :focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+
+  /* Navigation */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--black);
+    border-bottom: 4px solid var(--maroon);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: .6rem 1rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .nav-brand { font-family: var(--display); color: var(--sand); text-decoration: none; font-size: 1.2rem; }
+  .nav-links { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: var(--sand-light); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: var(--sand); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Hero */
+  .hero {
+    background: var(--maroon);
+    color: var(--sand);
+    text-align: center;
+    padding: 3.5rem 1rem 4rem;
+  }
+  .hero-frame {
+    max-width: 720px; margin: 0 auto; padding: 2.5rem 1rem;
+    border: 3px dashed var(--sand);   /* baseball-stitch border */
+    border-radius: 14px;
+  }
+  /* LOGO: when you have it, drop it at images/logo.png and uncomment the img below in the HTML */
+  .hero-logo { display: block; margin: 0 auto 1rem; width: 140px; height: auto; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(3rem, 13vw, 6.5rem);
+    line-height: .95;
+    margin: 0;
+    letter-spacing: .01em;
+    text-shadow: 3px 3px 0 var(--black);
+  }
+  .hero p { margin: 1rem auto 0; max-width: 32rem; font-size: 1.2rem; color: var(--sand-light); }
+  .btn {
+    display: inline-block; margin-top: 1.5rem;
+    padding: .8rem 1.6rem; border-radius: 999px;
+    background: var(--sand); color: var(--black);
+    font-weight: 700; text-decoration: none;
+    border: 2px solid var(--black);
+  }
+  .btn:hover { background: var(--sand-light); }
+
+  /* Sections */
+  main section { max-width: 960px; margin: 0 auto; padding: 3rem 1rem; }
+  main h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: 2rem; color: var(--maroon);
+    margin: 0 0 1.25rem;
+  }
+  .next-game {
+    background: var(--black); color: var(--sand-light);
+    border-left: 8px solid var(--maroon);
+    padding: 1.25rem 1.5rem; border-radius: 6px;
+  }
+  .next-game strong { color: var(--sand); font-size: 1.25rem; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 2px solid var(--black); border-radius: 6px; background: #fff8e8; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  th, td { padding: .7rem .9rem; text-align: left; }
+  th { background: var(--maroon); color: var(--sand); font-weight: 700; }
+  tbody tr + tr td { border-top: 1px solid var(--sand); }
+  tbody tr:nth-child(even) { background: var(--sand-light); }
+
+  /* Contact */
+  .contact-box { background: var(--sand); border: 2px solid var(--black); border-radius: 6px; padding: 1.5rem; }
+  .contact-box p { margin: 0 0 .75rem; }
+  .contact-box p:last-child { margin: 0; }
+
+  footer { background: var(--black); color: var(--sand); text-align: center; padding: 1.5rem 1rem; border-top: 4px solid var(--maroon); }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">DFW Rivals</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#roster">Roster</a></li>
+        <li><a href="#join">Join us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-frame">
+    <!-- <img class="hero-logo" src="images/logo.png" alt="DFW Rivals logo"> -->
+    <h1>DFW Rivals</h1>
+    <p>Adult baseball in the Dallas-Fort Worth area. Come watch a game or come play.</p>
+    <a class="btn" href="#join">Join the team</a>
+  </div>
+</div>
+
+<main>
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <div class="next-game">
+      <strong>Next game:</strong> Sat, Mar 14 at 1:00 PM vs. Sample Opponent, Sample Field
+    </div>
+    <br>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Time</th><th>Opponent</th><th>Field</th><th>Home/Away</th></tr>
+        </thead>
+        <tbody>
+          <!-- Copy a row to add a game -->
+          <tr><td>Sat, Mar 14</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 21</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Away</td></tr>
+          <tr><td>Sat, Mar 28</td><td>3:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="roster">
+    <h2>Roster</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Position</th><th>Bats/Throws</th></tr>
+        </thead>
+        <tbody>
+          <!-- Copy a row to add a player -->
+          <tr><td>1</td><td>Player Name</td><td>CF</td><td>L/R</td></tr>
+          <tr><td>7</td><td>Player Name</td><td>SS</td><td>R/R</td></tr>
+          <tr><td>21</td><td>Player Name</td><td>P</td><td>R/R</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2>Join us</h2>
+    <div class="contact-box">
+      <p>We're always looking for players. Tell us your position and experience and we'll get you out to a practice.</p>
+      <p><strong>Email:</strong> <a href="mailto:yourteam@example.com">yourteam@example.com</a></p>
+      <p><strong>Practice:</strong> Day, time, and field go here</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 DFW Rivals</p>
+</footer>
+
+</body>
+</html>
