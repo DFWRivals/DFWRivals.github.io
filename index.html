@@ -59,7 +59,7 @@
     border-radius: 14px;
   }
   /* LOGO: when you have it, drop it at images/logo.png and uncomment the img below in the HTML */
-  .hero-logo { display: block; margin: 0 auto 1rem; width: 140px; height: auto; }
+  .hero-logo { display: block; margin: 0 auto 1rem; width: 260px; height: auto; }
   .hero h1 {
     font-family: var(--display);
     font-weight: 400;
@@ -100,7 +100,16 @@
   th { background: var(--maroon); color: var(--sand); font-weight: 700; }
   tbody tr + tr td { border-top: 1px solid var(--sand); }
   tbody tr:nth-child(even) { background: var(--sand-light); }
-
+ 
+  /* Sponsors */
+  .sponsor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .sponsor-card {
+    background: #fff8e8; border: 2px solid var(--black); border-radius: 6px;
+    padding: 1.25rem; text-align: center; font-weight: 700;
+  }
+  .sponsor-card a { color: var(--maroon); text-decoration: none; }
+  .sponsor-card a:hover { text-decoration: underline; }
+  .sponsor-note { margin-top: 1rem; }
   /* Contact */
   .contact-box { background: var(--sand); border: 2px solid var(--black); border-radius: 6px; padding: 1.5rem; }
   .contact-box p { margin: 0 0 .75rem; }
@@ -120,6 +129,7 @@
         <li><a href="#schedule">Schedule</a></li>
         <li><a href="#roster">Roster</a></li>
         <li><a href="#join">Join us</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
       </ul>
     </nav>
   </div>
@@ -139,7 +149,8 @@
   <section id="schedule">
     <h2>Schedule</h2>
     <div class="next-game">
-      <strong>Next game:</strong> Sat, Mar 14 at 1:00 PM vs. Sample Opponent, Sample Field
+      <strong>Next game:</strong> Sun, February 21 at TBD vs. TBD, Sample Field
+      <strong>Shoe Requirements:</strong>
     </div>
     <br>
     <div class="table-wrap">
@@ -150,6 +161,17 @@
         <tbody>
           <!-- Copy a row to add a game -->
           <tr><td>Sat, Mar 14</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 21</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Away</td></tr>
+          <tr><td>Sat, Mar 28</td><td>3:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 14</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 21</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Away</td></tr>
+          <tr><td>Sat, Mar 28</td><td>3:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 14</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 21</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Away</td></tr>
+          <tr><td>Sat, Mar 28</td><td>3:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 14</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
+          <tr><td>Sat, Mar 21</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Away</td></tr>
+          <tr><td>Sat, Mar 28</td><td>3:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
           <tr><td>Sat, Mar 21</td><td>1:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Away</td></tr>
           <tr><td>Sat, Mar 28</td><td>3:00 PM</td><td>Sample Opponent</td><td>Sample Field</td><td>Home</td></tr>
         </tbody>
@@ -167,7 +189,7 @@
         <tbody>
           <!-- Copy a row to add a player -->
           <tr><td>6</td><td>Sean Kelly</td><td>SS</td><td>R/R</td></tr>
-          <tr><td>16</td><td>Brandon Hood</td><td>CF</td><td>L/L</td></tr>
+          <tr><td>18</td><td>Brandon Hood</td><td>CF</td><td>L/L</td></tr>
           <tr><td>21</td><td>Tyler Bark</td><td>1B</td><td>L/R</td></tr>
         </tbody>
       </table>
@@ -181,6 +203,14 @@
       <p><strong>Email:</strong> <a href="mailto:dfwrivals@yahoo.com">dfwrivals@yahoo.com</a></p>
       <p><strong>Practice:</strong> We don't practice.</p>
     </div>
+  </section>
+
+  <section id="sponsors">
+    <h2>Sponsors</h2>
+    <div class="sponsor-grid">
+      <div class="sponsor-card"><a href="https://bobwellness.com/">B.O.B.</a></div>
+    </div>
+    <p class="sponsor-note">Want to sponsor the DFW Rivals? <a href="#join">Get in touch.</a></p>
   </section>
 </main>
 
