@@ -1,0 +1,68 @@
+/* ---------- Stats menu in the top nav ---------- */
+.has-menu { position: relative; }
+.menu-parent::after { content: " \25BE"; font-size: .8em; }
+.submenu {
+  display: none; position: absolute; right: 0; top: 100%;
+  min-width: 7rem; margin: 0; padding: .4rem 0; list-style: none;
+  background: var(--black); border: 2px solid var(--maroon); border-top: 0;
+  border-radius: 0 0 6px 6px; z-index: 20;
+}
+.has-menu:hover > .submenu,
+.has-menu:focus-within > .submenu,
+.has-menu.open > .submenu { display: block; }
+.submenu a { display: block; padding: .45rem 1rem; white-space: nowrap; }
+
+/* ---------- Stats section ---------- */
+.stats-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.stats-tabs button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  padding: .5rem 1.2rem; border-radius: 999px;
+  border: 2px solid var(--black); background: #fff8e8; color: var(--black);
+}
+.stats-tabs button[aria-selected="true"] { background: var(--maroon); color: var(--sand); }
+.stats-status { margin: 0 0 1rem; }
+
+.stats-wrap {
+  overflow: auto; max-height: 70vh;
+  border: 2px solid var(--black); border-radius: 6px; background: #fff8e8;
+}
+.stats-table {
+  border-collapse: separate; border-spacing: 0;
+  width: max-content; min-width: 100%;
+  font-size: .95rem; font-variant-numeric: tabular-nums;
+}
+.stats-table th, .stats-table td {
+  padding: .5rem .75rem; text-align: right; white-space: nowrap;
+  border-bottom: 1px solid var(--sand);
+}
+.stats-table th {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--maroon); color: var(--sand);
+  cursor: pointer; user-select: none;
+}
+.stats-table th.asc::after { content: " \25B2"; font-size: .7em; }
+.stats-table th.desc::after { content: " \25BC"; font-size: .7em; }
+.stats-table tbody td { background: #fff8e8; }
+.stats-table tbody tr:nth-child(even) td { background: var(--sand-light); }
+
+/* First two columns stay in view while scrolling sideways */
+.stats-table .c-num, .stats-table .c-last { position: sticky; z-index: 1; }
+.stats-table .c-num { left: 0; width: 4rem; min-width: 4rem; max-width: 4rem; text-align: center; }
+.stats-table .c-last { left: 4rem; text-align: left; border-right: 2px solid var(--maroon); }
+.stats-table .c-first { text-align: left; }
+.stats-table th.c-num, .stats-table th.c-last { z-index: 3; }
+
+/* Totals row stays visible at the bottom */
+.stats-table tr.totals td {
+  position: sticky; bottom: 0; z-index: 2;
+  background: var(--black); color: var(--sand); font-weight: 700;
+  border-bottom: 0;
+}
+.stats-table tr.totals td.c-num, .stats-table tr.totals td.c-last { z-index: 4; }
+
+.stats-glossary { margin-top: 1rem; }
+.stats-glossary summary { cursor: pointer; font-weight: 700; color: var(--maroon); }
+.stats-glossary dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: .75rem 0 0; }
+.stats-glossary dt { font-weight: 700; }
+.stats-glossary dd { margin: 0; }
+.stats-note { margin-top: .75rem; font-size: .9rem; }
