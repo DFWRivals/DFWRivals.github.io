@@ -7,6 +7,7 @@
   var statusEl = document.getElementById('stats-status');
   var tableEl = document.getElementById('stats-table');
   var glossEl = document.getElementById('stats-glossary');
+  var leadersEl = document.getElementById('stats-leaders');
 
   var cache = {};
   var state = { year: '2026', group: null, model: null, sortCol: null, sortDir: 1 };
@@ -120,11 +121,85 @@
     }).join('');
   }
 
+  /* ---------- Stat leaders ---------- */
+  var BOARDS = [
+    { group: 'Batting', title: 'Batting leaders', cards: [
+      { col: 'AVG', label: 'Batting average', min: 'pa' },
+      { col: 'OPS', label: 'OPS', min: 'pa' },
+      { col: 'HR', label: 'Home runs' },
+      { col: 'RBI', label: 'RBIs' },
+      { col: 'H', label: 'Hits' },
+      { col: 'R', label: 'Runs' }
+    ] },
+    { group: 'Pitching', title: 'Pitching leaders', cards: [
+      { col: 'W', label: 'Wins' },
+      { col: 'ERA', label: 'ERA', min: 'ip', low: true },
+      { col: 'SO', label: 'Strikeouts' },
+      { col: 'IP', label: 'Innings pitched' }
+    ] }
+  ];
+
+  function colIndex(m, group, name) {
+    var g = m.groups[group];
+    if (!g) return -1;
+    for (var i = g.start; i < g.end; i++) if (m.head[i] === name) return i;
+    return -1;
+  }
+
+  function teamGames(m) {
+    var i = colIndex(m, 'Batting', 'GP');
+    return m.totals && i > -1 ? (parseFloat(m.totals[i]) || 0) : 0;
+  }
+
+  function leaders(m, board, card) {
+    var ci = colIndex(m, board.group, card.col);
+    if (ci < 0) return [];
+    var minIdx = -1, minVal = 0, gp = teamGames(m);
+    if (card.min === 'pa') { minIdx = colIndex(m, 'Batting', 'PA'); minVal = gp * 2; }
+    if (card.min === 'ip') { minIdx = colIndex(m, 'Pitching', 'IP'); minVal = gp; }
+    var list = m.players.filter(function (r) {
+      var v = num(r[ci]);
+      if (v === -Infinity) return false;
+      if (minIdx > -1 && num(r[minIdx]) < minVal) return false;
+      if (!card.low && v <= 0) return false;
+      return true;
+    });
+    list.sort(function (a, b) { return card.low ? num(a[ci]) - num(b[ci]) : num(b[ci]) - num(a[ci]); });
+    return list.slice(0, 3).map(function (r) {
+      return { name: ((r[2] || '') + ' ' + (r[1] || '')).trim(), val: r[ci] };
+    });
+  }
+
+  function renderLeaders(m) {
+    if (!leadersEl) return;
+    var html = '', gp = teamGames(m);
+    BOARDS.forEach(function (b) {
+      if (!m.groups[b.group]) return;
+      var cards = '';
+      b.cards.forEach(function (c) {
+        var top = leaders(m, b, c);
+        if (!top.length) return;
+        cards += '<div class="leader-card"><div class="leader-label">' + esc(c.label) + '</div>' +
+          '<div class="leader-val">' + esc(top[0].val) + '</div>' +
+          '<div class="leader-name">' + esc(top[0].name) + '</div>' +
+          '<ol class="leader-rest" start="2">' +
+          top.slice(1).map(function (t) { return '<li><span>' + esc(t.name) + '</span><span>' + esc(t.val) + '</span></li>'; }).join('') +
+          '</ol></div>';
+      });
+      if (cards) html += '<h3 class="leaders-title">' + esc(b.title) + '</h3><div class="leaders-grid">' + cards + '</div>';
+    });
+    if (html && gp) {
+      html += '<p class="stats-note">Batting average and OPS need at least ' + (gp * 2) + ' plate appearances. ERA needs at least ' + gp + ' innings pitched.</p>';
+    }
+    leadersEl.innerHTML = html;
+  }
+
   function showEmpty(year) {
     state.model = null;
     tabsEl.innerHTML = '';
     tableEl.innerHTML = '';
     glossEl.innerHTML = '';
+    if (leadersEl) leadersEl.innerHTML = '';
     statusEl.textContent = year + ' stats will be posted here once the season is underway.';
   }
 
@@ -133,6 +208,7 @@
     if (!model.groups[state.group]) state.group = model.order[0];
     state.sortCol = null;
     statusEl.textContent = '';
+    renderLeaders(model);
     renderTabs();
     render();
   }
