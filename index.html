@@ -128,7 +128,12 @@
   footer { background: var(--black); color: var(--sand); text-align: center; padding: 1.5rem 1rem; border-top: 4px solid var(--maroon); }
   footer p { margin: 0; }
 </style>
+  
+<link rel="stylesheet" href="stats.css">
 </head>
+
+<script src="stats.js" defer></script>
+  
 <body>
 
 <header class="nav">
@@ -138,6 +143,13 @@
       <ul class="nav-links">
         <li><a href="#schedule">Schedule</a></li>
         <li><a href="#roster">Roster</a></li>
+        <li class="has-menu">
+          <a href="#stats" class="menu-parent>Stats</a>
+          <ul class="submenu">
+            <li><a href="#stats" data-year="2026">2026</a></li>
+            <li><a href="#stats" data-year="2027">2027</a></li>
+          </ul>
+        </li>
         <li><a href="#join">Join us</a></li>
         <li><a href="#sponsors">Sponsors</a></li>
       </ul>
@@ -225,6 +237,15 @@
     </div>
   </section>
 
+  <section id="stats">
+    <h2>Stats <span id="stats-year"></span></h2>
+    <div class="stats-tabs" id="stats-tabs" role="tablist"></div>
+    <p class="stats-status" id="stats-status"></p>
+    <div class="stats-wrap" id="stats-table"></div>
+    <div class="stats-glossary" id="stats-glossary"></div>
+    <p class="stats-note">Click a column heading to sort. Hover over a heading to see what it means.</p>
+  </section>
+  
   <section id="join">
     <h2>Join us</h2>
     <div class="contact-box">
