@@ -122,6 +122,9 @@
   }
 
   /* ---------- Stat leaders ---------- */
+  var MIN_PA = 30; // plate appearances needed for batting average and OPS
+  var MIN_IP = 7;  // innings pitched needed for ERA
+
   var BOARDS = [
     { group: 'Batting', title: 'Batting leaders', cards: [
       { col: 'AVG', label: 'Batting average', min: 'pa' },
@@ -154,9 +157,9 @@
   function leaders(m, board, card) {
     var ci = colIndex(m, board.group, card.col);
     if (ci < 0) return [];
-    var minIdx = -1, minVal = 0, gp = teamGames(m);
-    if (card.min === 'pa') { minIdx = colIndex(m, 'Batting', 'PA'); minVal = gp * 2; }
-    if (card.min === 'ip') { minIdx = colIndex(m, 'Pitching', 'IP'); minVal = gp; }
+    var minIdx = -1, minVal = 0;
+    if (card.min === 'pa') { minIdx = colIndex(m, 'Batting', 'PA'); minVal = MIN_PA; }
+    if (card.min === 'ip') { minIdx = colIndex(m, 'Pitching', 'IP'); minVal = MIN_IP; }
     var list = m.players.filter(function (r) {
       var v = num(r[ci]);
       if (v === -Infinity) return false;
@@ -172,7 +175,7 @@
 
   function renderLeaders(m) {
     if (!leadersEl) return;
-    var html = '', gp = teamGames(m);
+    var html = '';
     BOARDS.forEach(function (b) {
       if (!m.groups[b.group]) return;
       var cards = '';
@@ -188,8 +191,8 @@
       });
       if (cards) html += '<h3 class="leaders-title">' + esc(b.title) + '</h3><div class="leaders-grid">' + cards + '</div>';
     });
-    if (html && gp) {
-      html += '<p class="stats-note">Batting average and OPS need at least ' + (gp * 2) + ' plate appearances. ERA needs at least ' + gp + ' innings pitched.</p>';
+    if (html) {
+      html += '<p class="stats-note">Batting average and OPS need at least ' + MIN_PA + ' plate appearances. ERA needs at least ' + MIN_IP + ' innings pitched.</p>';
     }
     leadersEl.innerHTML = html;
   }
