@@ -137,6 +137,8 @@
 @keyframes ticker-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
+#about p { max-width: 42rem; }
+  
 </style>
   
 <link rel="stylesheet" href="stats.css">
@@ -157,6 +159,7 @@
     <a class="nav-brand" href="#top">DFW Rivals</a>
     <nav aria-label="Main">
       <ul class="nav-links">
+        <li><a href="#about">About</a></li>
         <li><a href="#schedule">Schedule</a></li>
         <li><a href="#roster">Roster</a></li>
         <li class="has-menu">
@@ -189,6 +192,12 @@
 </div>    
   
 <main>
+  <section id="about">
+  <h2>About the team</h2>
+  <p>The DFW Rivals were established in 2022...</p>
+  <p>Add a second paragraph here if you want, like your championship history or what league you play in.</p>
+  </section>
+  
   <section id="schedule">
     <h2>Schedule</h2>
     <div class="next-game">
