@@ -79,6 +79,15 @@
   }
   .btn:hover { background: var(--sand-light); }
 
+  /* Side Pictures */
+  .hero-row { display: flex; align-items: center; justify-content: center; gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
+  .hero-row .hero-frame { flex: 1 1 auto; min-width: 0; margin: 0; }
+  .hero-side { flex: none; width: clamp(110px, 16vw, 200px); aspect-ratio: 1 / 1; object-fit: cover; border: 3px solid var(--sand); border-radius:8px; }
+  @media (max-width: 700px) {
+    .hero-row { flex-wrap: wrap; }
+    .hero-row .hero-frame { order: 3; flex-basis: 100%; }
+  }
+
   /* Sections */
   main section { max-width: 960px; margin: 0 auto; padding: 3rem 1rem; }
   main h2 {
